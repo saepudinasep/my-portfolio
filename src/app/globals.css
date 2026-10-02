@@ -1,17 +1,50 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-primary: #20b2a6;
-  --color-background: #0f1418;
-  --color-card: #141a1f;
-  --color-border: #242b32;
-  --color-surface: #1a2329;
-  --color-text: #f0f2f5;
+/* Dark = default. Light override via data-theme on <html> */
+:root {
+  --c-primary: #20b2a6;
+  --c-background: #0f1418;
+  --c-card: #141a1f;
+  --c-border: #242b32;
+  --c-surface: #1a2329;
+  --c-text: #f0f2f5;
+  --c-text-soft: #d1d5dc;
+  --c-text-muted: #99a1af;
+  --c-on-primary: #0f1418;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --c-primary: #0f9488;
+  --c-background: #f6f8fa;
+  --c-card: #ffffff;
+  --c-border: #dbe1e7;
+  --c-surface: #ffffff;
+  --c-text: #111827;
+  --c-text-soft: #374151;
+  --c-text-muted: #5b6573;
+  --c-on-primary: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-background: var(--c-background);
+  --color-card: var(--c-card);
+  --color-border: var(--c-border);
+  --color-surface: var(--c-surface);
+  --color-text: var(--c-text);
+  --color-text-soft: var(--c-text-soft);
+  --color-text-muted: var(--c-text-muted);
+  --color-on-primary: var(--c-on-primary);
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .dot-grid {
@@ -35,4 +68,26 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* animasi muncul untuk kartu project saat hasil filter / halaman berubah */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+  }
 }

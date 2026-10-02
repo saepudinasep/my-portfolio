@@ -1,4 +1,4 @@
-import DotGrid from '@/components/hero/background';
+import ThemedDotGrid from '@/components/hero/ThemedDotGrid';
 import LinkButton from '@/components/ui/LinkButton';
 import Image from 'next/image';
 import React from 'react';
@@ -15,17 +15,7 @@ export default function HeroSection() {
 
       {/* background */}
       <div className='inset-0 absolute'>
-        <DotGrid
-          dotSize={2}
-          gap={15}
-          baseColor='#2F293A'
-          activeColor='#20b2a6'
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
+        <ThemedDotGrid />
       </div>
 
       {/* content */}
@@ -50,7 +40,7 @@ export default function HeroSection() {
           <p
             data-aos='fade-up'
             data-aos-delay='400'
-            className='text-gray-400 max-w-lg tracking-wide'
+            className='text-text-muted max-w-lg tracking-wide'
           >
             I design and build scalable fullstack applications using modern technologies like
             Next.js, Typescript, and Supabase. Focused on performance, clean UI, and real-world

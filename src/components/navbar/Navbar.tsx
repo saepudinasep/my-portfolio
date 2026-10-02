@@ -6,6 +6,7 @@ import LinkButton from '../ui/LinkButton';
 import { LuDownload, LuMenu, LuX } from 'react-icons/lu';
 import MobileNav from './MobileNav';
 import { scrollToSection } from '@/lib/smoothScroll';
+import ThemeToggle from '../theme/ThemeToggle';
 
 export const navLinks = [
   { label: 'Home', href: '#' },
@@ -53,7 +54,7 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className='px-4 py-2 rounded-full text-sm font-medium text-gray-300 hover:text-primary hover:bg-surface transition-colors'
+                  className='px-4 py-2 rounded-full text-sm font-medium text-text-soft hover:text-primary hover:bg-surface transition-colors'
                 >
                   {link.label}
                 </a>
@@ -61,7 +62,8 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className='hidden lg:block'>
+          <div className='hidden lg:flex items-center gap-3'>
+            <ThemeToggle />
             <LinkButton
               iconPosition='left'
               icon={LuDownload}
@@ -71,12 +73,15 @@ export default function Navbar() {
               download
             />
           </div>
-          <button
-            className='z-50 lg:hidden w-10 h-10 rounded-lg flex items-center justify-center border border-border bg-surface/60 text-text hover:border-primary hover:text-primary transition'
-            onClick={() => setNavOpen(!navOpen)}
-          >
-            {navOpen ? <LuX size={22} /> : <LuMenu size={22} />}
-          </button>
+          <div className='flex items-center gap-2 lg:hidden'>
+            <ThemeToggle />
+            <button
+              className='z-50 w-10 h-10 rounded-lg flex items-center justify-center border border-border bg-surface/60 text-text hover:border-primary hover:text-primary transition'
+              onClick={() => setNavOpen(!navOpen)}
+            >
+              {navOpen ? <LuX size={22} /> : <LuMenu size={22} />}
+            </button>
+          </div>
         </div>
       </nav>
 

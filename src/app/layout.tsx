@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/navbar/Navbar';
+import { ThemeProvider, themeInitScript } from '@/components/theme/ThemeProvider';
 
 const poppins = Poppins({
   variable: '--font-poppins',
@@ -10,16 +11,21 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'My Portfolio',
+  title: 'My Portfolio | Asep Saepudin',
   description: 'A showcase of my work and projects.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang='en' className={`${poppins.className} h-full antialiased`}>
+    <html lang='en' className={`${poppins.className} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className='min-h-full flex flex-col'>
-        <Navbar />
-        {children}
+        <ThemeProvider>
+          <Navbar />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

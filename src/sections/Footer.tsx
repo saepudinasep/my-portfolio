@@ -30,7 +30,7 @@ export default function Footer() {
             <div className='flex justify-center md:justify-start'>
               <Logo />
             </div>
-            <p className='text-sm text-gray-300'>
+            <p className='text-sm text-text-soft'>
               Crafting modern, scalable web experiences with clean code and thoughtful design.
             </p>
           </div>
@@ -41,7 +41,7 @@ export default function Footer() {
               <Link
                 key={index}
                 href={item.href}
-                className='w-10 h-10 rounded-full flex items-center justify-center border border-border text-gray-300 hover:text-primary hover:border-primary hover:shadow-[0_0_20px_rgba(32,178.166,0.2)]'
+                className='w-10 h-10 rounded-full flex items-center justify-center border border-border text-text-soft hover:text-primary hover:border-primary hover:shadow-[0_0_20px_color-mix(in_srgb,var(--c-primary)_25%,transparent)]'
               >
                 <item.icon className='w-5 h-5' />
               </Link>
@@ -51,7 +51,7 @@ export default function Footer() {
         <div className='h-px bg-border' />
 
         {/* bottom footer */}
-        <p className='text-center text-gray-400 text-sm'>
+        <p className='text-center text-text-muted text-sm'>
           &copy; {new Date().getFullYear()} Asep. All right reserved
         </p>
       </div>

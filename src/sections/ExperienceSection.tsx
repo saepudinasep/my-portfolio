@@ -49,7 +49,7 @@ export default function ExperienceSection() {
         />
 
         <div className='relative mt-14'>
-          <div className='absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,)]' />
+          <div className='absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_color-mix(in_srgb,var(--c-primary)_35%,transparent)]' />
           <div className='space-y-12'>
             {experiences.map((exp, index) => (
               <div
@@ -68,15 +68,15 @@ export default function ExperienceSection() {
                   <div className='p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500'>
                     <span className='text-primary text-sm font-medium'>{exp.period}</span>
                     <h3 className='text-xl font-semibold mt-2'>{exp.role}</h3>
-                    <p className='text-gray-300'>{exp.company}</p>
-                    <p className='text-sm text-gray-400 mt-4'>{exp.description}</p>
+                    <p className='text-text-soft'>{exp.company}</p>
+                    <p className='text-sm text-text-muted mt-4'>{exp.description}</p>
                     <div
                       className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? 'md:justify-end' : ''}`}
                     >
                       {exp.technologies.map((tech, techIndex) => (
                         <span
                           key={techIndex}
-                          className='px-3 py-1 bg-surface text-xs rounded-full text-gray-300'
+                          className='px-3 py-1 bg-surface text-xs rounded-full text-text-soft'
                         >
                           {tech}
                         </span>
