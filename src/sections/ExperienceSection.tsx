@@ -54,7 +54,7 @@ export default function ExperienceSection() {
             {experiences.map((exp, index) => (
               <div
                 data-aos='flip-right'
-                data-aos-achor-placement='top-center'
+                data-aos-anchor-placement='top-center'
                 key={index}
                 className='relative grid md:grid-cols-2 gap-8'
               >

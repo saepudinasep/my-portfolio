@@ -1,4 +1,4 @@
-import ProjectCard from '@/components/project/ProjectCard';
+import ProjectList from '@/components/project/ProjectList';
 import SectionHeader from '@/components/ui/SectionHeader';
 
 const projects = [
@@ -48,18 +48,7 @@ export default function ProjectSection() {
           badge='Projects'
           description='A selection of projects showcasing my ability to design, build, and scale, modern fullstack applications'
         />
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10'>
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              data-aos='fade-right'
-              data-aos-delay={index * 100}
-              data-aos-achor-placement='top-center'
-            >
-              <ProjectCard {...project} />
-            </div>
-          ))}
-        </div>
+        <ProjectList projects={projects} />
       </div>
     </section>
   );
