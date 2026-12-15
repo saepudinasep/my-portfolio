@@ -1,6 +1,7 @@
 'use client';
 
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
+import { useLanguage } from '../language/LanguageProvider';
 
 interface PaginationProps {
   page: number;
@@ -28,13 +29,18 @@ const baseBtn =
   'w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium border transition-all duration-300 cursor-pointer';
 
 export default function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
+  const { t } = useLanguage();
+
   if (totalPages <= 1) return null;
 
   return (
-    <nav aria-label='Project pagination' className='flex items-center justify-center gap-2 pt-4'>
+    <nav
+      aria-label={t.projects.paginationLabel}
+      className='flex items-center justify-center gap-2 pt-4'
+    >
       <button
         type='button'
-        aria-label='Previous page'
+        aria-label={t.projects.previousPage}
         disabled={page === 1}
         onClick={() => onPageChange(page - 1)}
         className={`${baseBtn} border-border bg-surface text-text hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text`}
@@ -47,7 +53,7 @@ export default function Pagination({ page, totalPages, onPageChange }: Paginatio
           <button
             key={item}
             type='button'
-            aria-label={`Page ${item}`}
+            aria-label={t.projects.page(item)}
             aria-current={item === page ? 'page' : undefined}
             onClick={() => onPageChange(item)}
             className={`${baseBtn} ${
@@ -67,7 +73,7 @@ export default function Pagination({ page, totalPages, onPageChange }: Paginatio
 
       <button
         type='button'
-        aria-label='Next page'
+        aria-label={t.projects.nextPage}
         disabled={page === totalPages}
         onClick={() => onPageChange(page + 1)}
         className={`${baseBtn} border-border bg-surface text-text hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text`}

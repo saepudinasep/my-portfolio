@@ -1,57 +1,27 @@
-import SectionHeader from '@/components/ui/SectionHeader';
+'use client';
 
-const experiences = [
-  {
-    role: 'Fullstack Enginner',
-    company: 'Independent Projects',
-    period: '2025 - Present',
-    description:
-      'Designing and building production-ready web applications with a focus on scalability. performance, and clean architecture. Implemented authentication systems, dashboards, and API integrations.',
-    technologies: ['Next.js', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'Zod'],
-  },
-  {
-    role: 'Fullstack Enginner',
-    company: 'Independent Projects',
-    period: '2025 - Present',
-    description:
-      'Designing and building production-ready web applications with a focus on scalability. performance, and clean architecture. Implemented authentication systems, dashboards, and API integrations.',
-    technologies: ['Next.js', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'Zod'],
-  },
-  {
-    role: 'Fullstack Enginner',
-    company: 'Independent Projects',
-    period: '2025 - Present',
-    description:
-      'Designing and building production-ready web applications with a focus on scalability. performance, and clean architecture. Implemented authentication systems, dashboards, and API integrations.',
-    technologies: ['Next.js', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'Zod'],
-  },
-  {
-    role: 'Fullstack Enginner',
-    company: 'Independent Projects',
-    period: '2025 - Present',
-    description:
-      'Designing and building production-ready web applications with a focus on scalability. performance, and clean architecture. Implemented authentication systems, dashboards, and API integrations.',
-    technologies: ['Next.js', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'Zod'],
-  },
-];
+import SectionHeader from '@/components/ui/SectionHeader';
+import { useLanguage } from '@/components/language/LanguageProvider';
 
 export default function ExperienceSection() {
+  const { t } = useLanguage();
+
   return (
-    <section id='experience' className='py-32 relative overflow-hidden'>
+    <section id='experience' className='pt-4 pb-32 relative overflow-hidden'>
       {/* background glow */}
       <div className='absolute top-1/2 left-1/4 -translate-x-1/2 w-80 h-80 rounded-full blur-3xl bg-primary/10' />
       <div className='container mx-auto px-6 relative z-10'>
         <SectionHeader
-          title='Experience that'
-          highlight='speaks volume'
-          badge='Experience'
-          description='A timeline of my grouwth as a developer, from learning the fundamentals to building fullstack applications.'
+          title={t.experience.title}
+          highlight={t.experience.highlight}
+          badge={t.experience.badge}
+          description={t.experience.description}
         />
 
         <div className='relative mt-14'>
           <div className='absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_color-mix(in_srgb,var(--c-primary)_35%,transparent)]' />
           <div className='space-y-12'>
-            {experiences.map((exp, index) => (
+            {[t.experience].map((exp, index) => (
               <div
                 data-aos='flip-right'
                 data-aos-anchor-placement='top-center'
@@ -69,7 +39,16 @@ export default function ExperienceSection() {
                     <span className='text-primary text-sm font-medium'>{exp.period}</span>
                     <h3 className='text-xl font-semibold mt-2'>{exp.role}</h3>
                     <p className='text-text-soft'>{exp.company}</p>
-                    <p className='text-sm text-text-muted mt-4'>{exp.description}</p>
+                    <ul className='mt-4 space-y-2 text-sm text-text-muted'>
+                      {exp.responsibilities.map((responsibility, responsibilityIndex) => (
+                        <li
+                          key={responsibilityIndex}
+                          className='relative pl-4 before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:rounded-full before:bg-primary'
+                        >
+                          {responsibility}
+                        </li>
+                      ))}
+                    </ul>
                     <div
                       className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? 'md:justify-end' : ''}`}
                     >

@@ -4,30 +4,31 @@ import { useMemo, useRef, useState } from 'react';
 import { LuSearch, LuX } from 'react-icons/lu';
 import ProjectCard from './ProjectCard';
 import Pagination from './Pagination';
+import { useLanguage } from '../language/LanguageProvider';
 
 // Jumlah project per halaman — ubah sesuai kebutuhan
 const PROJECTS_PER_PAGE = 6;
-const ALL = 'All';
-
 interface Project {
   title: string;
   description: string;
   liveURL: string;
   githubURL: string;
   image: string;
-  tags: string[];
+  tags: readonly string[];
 }
 
-export default function ProjectList({ projects }: { projects: Project[] }) {
+export default function ProjectList({ projects }: { projects: readonly Project[] }) {
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState(ALL);
+  const [category, setCategory] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
+  const allCategory = t.projects.all;
 
   // kategori diambil otomatis dari semua tags project (tanpa duplikat)
   const categories = useMemo(
-    () => [ALL, ...Array.from(new Set(projects.flatMap((p) => p.tags)))],
-    [projects],
+    () => [allCategory, ...Array.from(new Set(projects.flatMap((p) => p.tags)))],
+    [allCategory, projects],
   );
 
   const filtered = useMemo(() => {
@@ -36,7 +37,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
       .map((project, id) => ({ project, id }))
       .filter(
         ({ project }) =>
-          (category === ALL || project.tags.includes(category)) &&
+          (category === null || project.tags.includes(category)) &&
           (q === '' || project.title.toLowerCase().includes(q)),
       );
   }, [projects, query, category]);
@@ -45,7 +46,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * PROJECTS_PER_PAGE;
   const visible = filtered.slice(start, start + PROJECTS_PER_PAGE);
-  const isFiltering = query.trim() !== '' || category !== ALL;
+  const isFiltering = query.trim() !== '' || category !== null;
 
   const handleQuery = (value: string) => {
     setQuery(value);
@@ -53,13 +54,13 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
   };
 
   const handleCategory = (value: string) => {
-    setCategory(value);
+    setCategory(value === allCategory ? null : value);
     setPage(1);
   };
 
   const resetFilters = () => {
     setQuery('');
-    setCategory(ALL);
+    setCategory(null);
     setPage(1);
   };
 
@@ -79,14 +80,14 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
             type='text'
             value={query}
             onChange={(e) => handleQuery(e.target.value)}
-            placeholder='Search project name...'
-            aria-label='Search projects'
+            placeholder={t.projects.searchPlaceholder}
+            aria-label={t.projects.searchLabel}
             className='w-full pl-12 pr-11 py-3 rounded-full bg-surface border border-border text-text placeholder:text-text-muted outline-none focus:border-primary transition'
           />
           {query && (
             <button
               type='button'
-              aria-label='Clear search'
+              aria-label={t.projects.clearSearch}
               onClick={() => handleQuery('')}
               className='absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-text-muted hover:text-primary transition cursor-pointer'
             >
@@ -99,16 +100,16 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
         <div
           className='flex flex-wrap items-center justify-center gap-2'
           role='group'
-          aria-label='Filter by category'
+          aria-label={t.projects.filterLabel}
         >
           {categories.map((item) => (
             <button
               key={item}
               type='button'
-              aria-pressed={item === category}
+              aria-pressed={item === allCategory ? category === null : item === category}
               onClick={() => handleCategory(item)}
               className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-300 cursor-pointer ${
-                item === category
+                (item === allCategory ? category === null : item === category)
                   ? 'bg-primary text-on-primary border-primary'
                   : 'bg-surface text-text-soft border-border hover:border-primary hover:text-primary'
               }`}
@@ -120,7 +121,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
 
         {isFiltering && (
           <p className='text-center text-sm text-text-muted' aria-live='polite'>
-            {filtered.length} project{filtered.length === 1 ? '' : 's'} found
+            {t.projects.found(filtered.length)}
           </p>
         )}
       </div>
@@ -140,14 +141,14 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
         </div>
       ) : (
         <div className='py-16 text-center space-y-4 rounded-2xl border border-dashed border-border bg-surface/50'>
-          <p className='text-text font-medium'>No projects found</p>
-          <p className='text-sm text-text-muted'>Try a different keyword or category.</p>
+          <p className='text-text font-medium'>{t.projects.noProjects}</p>
+          <p className='text-sm text-text-muted'>{t.projects.noProjectsDescription}</p>
           <button
             type='button'
             onClick={resetFilters}
             className='px-5 py-2 rounded-full text-sm font-medium border border-border text-text hover:border-primary hover:text-primary transition cursor-pointer'
           >
-            Reset filters
+            {t.projects.resetFilters}
           </button>
         </div>
       )}

@@ -1,10 +1,15 @@
+'use client';
+
 import ThemedDotGrid from '@/components/hero/ThemedDotGrid';
 import LinkButton from '@/components/ui/LinkButton';
 import Image from 'next/image';
 import React from 'react';
 import { LuArrowRight } from 'react-icons/lu';
+import { useLanguage } from '@/components/language/LanguageProvider';
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id='home'
@@ -26,15 +31,15 @@ export default function HeroSection() {
             data-aos='fade-up'
             className='inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm border border-border'
           >
-            Fullstack Developer · Content Creator
+            {t.hero.badge}
           </span>
           <h1
             data-aos='fade-up'
             data-aos-delay='200'
             className='text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-text/90'
           >
-            Building modern web experiences with
-            <span className='text-primary/70'> clean code</span>
+            {t.hero.titleStart}
+            <span className='text-primary/70'> {t.hero.titleHighlight}</span>
           </h1>
 
           <p
@@ -42,14 +47,17 @@ export default function HeroSection() {
             data-aos-delay='400'
             className='text-text-muted max-w-lg tracking-wide'
           >
-            I design and build scalable fullstack applications using modern technologies like
-            Next.js, Typescript, and Supabase. Focused on performance, clean UI, and real-world
-            products.
+            {t.hero.description}
           </p>
 
           <div className='flex items-center gap-4 pt-2' data-aos='fade-up' data-aos-delay='600'>
-            <LinkButton text='Get in touch' href='#contact' rounded icon={LuArrowRight} />
-            <LinkButton text='View Projects' href='#projects' rounded variant='outline' />
+            <LinkButton text={t.hero.getInTouch} href='#contact' rounded icon={LuArrowRight} />
+            <LinkButton
+              text={t.hero.viewProjects}
+              href='#projects'
+              rounded
+              variant='outline'
+            />
           </div>
         </div>
         {/* rightside */}
@@ -59,8 +67,9 @@ export default function HeroSection() {
             <div className='absolute inset-0 rounded-full bg-primary/20 blur-2xl' />
             <Image
               fill
+              sizes='(max-width: 767px) 340px, (max-width: 1023px) 440px, 440px'
               src='/images/profile.png'
-              alt='profile'
+              alt={t.hero.imageAlt}
               className='z-10 object-cover rounded-full'
             />
           </div>

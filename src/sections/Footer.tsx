@@ -1,24 +1,29 @@
+'use client';
+
 import Logo from '@/components/navbar/Logo';
 import Link from 'next/link';
 import React from 'react';
 import { LuGithub, LuInstagram, LuLinkedin } from 'react-icons/lu';
+import { useLanguage } from '@/components/language/LanguageProvider';
 
 const socials = [
   {
     icon: LuGithub,
-    href: 'mailto:saepudinasep2001@gmail.com',
+    href: 'https://github.com/saepudinasep/',
   },
   {
     icon: LuLinkedin,
-    href: 'https://wa.me/6285721485664',
+    href: 'https://www.linkedin.com/in/asep-saepudin-9254a3176',
   },
   {
     icon: LuInstagram,
-    href: '#',
+    href: 'https://www.instagram.com/asepspd.png',
   },
 ];
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className='relative border-t border-border bg-background overflow-hidden'>
       {/* background glow */}
@@ -30,9 +35,7 @@ export default function Footer() {
             <div className='flex justify-center md:justify-start'>
               <Logo />
             </div>
-            <p className='text-sm text-text-soft'>
-              Crafting modern, scalable web experiences with clean code and thoughtful design.
-            </p>
+            <p className='text-sm text-text-soft'>{t.footer.description}</p>
           </div>
 
           {/* socials */}
@@ -52,7 +55,7 @@ export default function Footer() {
 
         {/* bottom footer */}
         <p className='text-center text-text-muted text-sm'>
-          &copy; {new Date().getFullYear()} Asep. All right reserved
+          &copy; {new Date().getFullYear()} Asep. {t.footer.rights}
         </p>
       </div>
     </footer>

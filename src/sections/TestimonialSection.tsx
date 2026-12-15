@@ -1,46 +1,27 @@
+'use client';
+
 import SectionHeader from '@/components/ui/SectionHeader';
 import TestimonialCarousel from '@/components/testimonial/TestimonialCarousel';
-
-const testimonials = [
-  {
-    name: 'David Okafor',
-    role: 'Startup Founder',
-    image: '/images/about.png',
-    feedback: 'Working with Emmanuel was a great experience. He delivered a clean, scalable',
-  },
-  {
-    name: 'David Okafor',
-    role: 'Startup Founder',
-    image: '/images/about.png',
-    feedback: 'Working with Emmanuel was a great experience. He delivered a clean, scalable',
-  },
-  {
-    name: 'David Okafor',
-    role: 'Startup Founder',
-    image: '/images/about.png',
-    feedback: 'Working with Emmanuel was a great experience. He delivered a clean, scalable',
-  },
-  {
-    name: 'David Okafor',
-    role: 'Startup Founder',
-    image: '/images/about.png',
-    feedback: 'Working with Emmanuel was a great experience. He delivered a clean, scalable',
-  },
-];
+import { useLanguage } from '@/components/language/LanguageProvider';
 
 export default function TestimonialSection() {
+  const { t } = useLanguage();
+
   return (
-    <section id='testimonials' className='py-24 bg-background relative overflow-hidden'>
+    <section
+      id='testimonials'
+      className='pt-4 pb-24 bg-background relative overflow-hidden'
+    >
       {/* background glow */}
       <div className='absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-3xl bg-primary/10' />
       <div className='w-[90%] max-w-6xl mx-auto space-y-16'>
         <SectionHeader
-          title='What people say about me'
-          badge='Testimonials'
-          description="Feedback from clients and collaborators 1've worked with on various projects."
+          title={t.testimonials.title}
+          badge={t.testimonials.badge}
+          description={t.testimonials.description}
         />
         <div data-aos='fade-up' data-aos-delay='100' data-aos-achor-placement='top-center'>
-          <TestimonialCarousel items={testimonials} />
+          <TestimonialCarousel items={t.testimonials.items} />
         </div>
       </div>
     </section>

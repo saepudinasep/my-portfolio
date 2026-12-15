@@ -1,13 +1,17 @@
 import Link from 'next/link';
 import { navLinks } from './Navbar';
 import { scrollToSection } from '@/lib/smoothScroll';
+import { useLanguage } from '../language/LanguageProvider';
 
 interface MobileNavProps {
   navOpen: boolean;
+  activeHref: string;
   onLinkClick?: () => void;
 }
 
-export default function MobileNav({ navOpen, onLinkClick }: MobileNavProps) {
+export default function MobileNav({ navOpen, activeHref, onLinkClick }: MobileNavProps) {
+  const { t } = useLanguage();
+
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     scrollToSection(href);
@@ -40,26 +44,36 @@ export default function MobileNav({ navOpen, onLinkClick }: MobileNavProps) {
         `}
       >
         <ul>
-          {navLinks.map((link, index) => (
-            <li key={index}>
-              <Link
-                href={link.href}
-                onClick={(e) => handleClick(e, link.href)}
-                className='
-                  block w-full text-center
-                  py-4 px-6 rounded-lg
-                  text-lg font-medium text-text
-                  border border-transparent
-                  transition-all duration-300
-                  hover:bg-primary/10
-                  hover:text-primary
-                  hover:border-border
-                '
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeHref === link.href;
+
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={(e) => handleClick(e, link.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`
+                    block w-full text-center
+                    py-4 px-6 rounded-lg
+                    text-lg font-medium
+                    border
+                    transition-all duration-300
+                    hover:bg-primary/10
+                    hover:text-primary
+                    hover:border-border
+                    ${
+                      isActive
+                        ? 'bg-primary/10 text-primary border-primary/30'
+                        : 'text-text border-transparent'
+                    }
+                  `}
+                >
+                  {t.nav[link.key]}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </aside>
     </>

@@ -4,30 +4,32 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { LuMail, LuMapPin, LuPhone, LuSend } from 'react-icons/lu';
-
-const contactInfo = [
-  {
-    icon: LuMail,
-    label: 'Email',
-    value: 'saepudinasep2001@gmail.com',
-    href: 'mailto:saepudinasep2001@gmail.com',
-  },
-  {
-    icon: LuPhone,
-    label: 'Phone',
-    value: '0857 2148 5664',
-    href: 'https://wa.me/6285721485664',
-  },
-  {
-    icon: LuMapPin,
-    label: 'Location',
-    value: 'Indonesia',
-    href: '#',
-  },
-];
+import { useLanguage } from '@/components/language/LanguageProvider';
 
 export default function ContactSection() {
   const [loading, setLoading] = useState(false);
+  const { t } = useLanguage();
+  const contactInfo = [
+    {
+      icon: LuMail,
+      label: t.contact.email,
+      value: 'saepudinasep2001@gmail.com',
+      href: 'mailto:saepudinasep2001@gmail.com',
+    },
+    {
+      icon: LuPhone,
+      label: t.contact.phone,
+      value: '0857 2148 5664',
+      href: 'https://wa.me/6285721485664',
+    },
+    {
+      icon: LuMapPin,
+      label: t.contact.location,
+      value: 'Desa Ciuyah, Kec. Waled, Kab. Cirebon, Jawa Barat, Indonesia',
+      href: '#',
+    },
+  ];
+
   const onSubmit = async (event: React.SubmitEvent) => {
     event.preventDefault();
     setLoading(true);
@@ -41,24 +43,24 @@ export default function ContactSection() {
 
     const data = await response.json();
     if (data.success) {
-      toast.success('Form submitted successfully');
+      toast.success(t.contact.success);
       event.target.reset();
     } else {
-      toast.error('Error submitting form');
+      toast.error(t.contact.error);
     }
 
     setLoading(false);
   };
   return (
-    <section id='contact' className='py-24 relative overflow-hidden'>
+    <section id='contact' className='pt-4 pb-24 relative overflow-hidden'>
       {/* background glow */}
       <div className='absolute top-1/3 right-1/4 -translate-x-1/2 w-80 h-80 rounded-full blur-3xl bg-primary/10' />
       <div className='w-[90%] max-w-6xl mx-auto relative z-0 space-y-16'>
         <SectionHeader
-          title="Let's build"
-          highlight='something great'
-          badge='Contact'
-          description="Have a project in mind? I'd love to hear about it. Let's connect."
+          title={t.contact.title}
+          highlight={t.contact.highlight}
+          badge={t.contact.badge}
+          description={t.contact.description}
         />
 
         <div className='grid grid-cols-1 md:grid-cols-2 gap-10'>
@@ -70,37 +72,37 @@ export default function ContactSection() {
             onSubmit={onSubmit}
             className='p-6 rounded-2xl bg-surface border border-border space-y-5'
           >
-            <h3 className='text-lg font-semibold text-text'>Send a message</h3>
+            <h3 className='text-lg font-semibold text-text'>{t.contact.formTitle}</h3>
             {/* name */}
             <div>
-              <label className='text-sm text-gray-400 block mb-1'>Name</label>
+              <label className='text-sm text-gray-400 block mb-1'>{t.contact.nameLabel}</label>
               <input
                 name='name'
                 type='text'
                 required
-                placeholder='Your Name'
+                placeholder={t.contact.namePlaceholder}
                 className='w-full px-4 py-2 rounded-lg bg-background border border-border text-text outline-none focus:border-primary transition'
               />
             </div>
             {/* Email */}
             <div>
-              <label className='text-sm text-gray-400 block mb-1'>Email</label>
+              <label className='text-sm text-gray-400 block mb-1'>{t.contact.emailLabel}</label>
               <input
                 name='email'
                 type='text'
                 required
-                placeholder='Your Email'
+                placeholder={t.contact.emailPlaceholder}
                 className='w-full px-4 py-2 rounded-lg bg-background border border-border text-text outline-none focus:border-primary transition'
               />
             </div>
             {/* Message */}
             <div>
-              <label className='text-sm text-gray-400 block mb-1'>Message</label>
+              <label className='text-sm text-gray-400 block mb-1'>{t.contact.messageLabel}</label>
               <textarea
                 name='message'
                 required
                 rows={4}
-                placeholder='Your Message...'
+                placeholder={t.contact.messagePlaceholder}
                 className='w-full px-4 py-2 rounded-lg bg-background border border-border text-text outline-none focus:border-primary transition resize-none'
               />
             </div>
@@ -112,11 +114,11 @@ export default function ContactSection() {
               {loading ? (
                 <>
                   <span className='w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin'></span>
-                  Sending Message...
+                  {t.contact.sending}
                 </>
               ) : (
                 <>
-                  Send Message
+                  {t.contact.send}
                   <LuSend className='w-4 h-4' />
                 </>
               )}
@@ -129,7 +131,7 @@ export default function ContactSection() {
             data-aos-delay='100'
             data-aos-anchor-placement='top-center'
           >
-            <h3 className='text-xl font-semibold mb-6'>Contact Information</h3>
+            <h3 className='text-xl font-semibold mb-6'>{t.contact.informationTitle}</h3>
             <div className='space-y-4'>
               {contactInfo.map((item, index) => (
                 <a

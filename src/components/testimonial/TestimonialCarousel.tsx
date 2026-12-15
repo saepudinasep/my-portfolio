@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LuChevronLeft, LuChevronRight, LuQuote } from 'react-icons/lu';
+import { useLanguage } from '../language/LanguageProvider';
 
 interface Testimonial {
   name: string;
@@ -14,7 +15,8 @@ interface Testimonial {
 const navBtn =
   'w-10 h-10 rounded-full flex items-center justify-center border border-border bg-surface text-text transition-all duration-300 cursor-pointer hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text';
 
-export default function TestimonialCarousel({ items }: { items: Testimonial[] }) {
+export default function TestimonialCarousel({ items }: { items: readonly Testimonial[] }) {
+  const { t } = useLanguage();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ startX: number; startScroll: number } | null>(null);
 
@@ -105,7 +107,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
         ref={scrollerRef}
         role='region'
         aria-roledescription='carousel'
-        aria-label='Testimonials'
+        aria-label={t.testimonials.carouselLabel}
         tabIndex={0}
         onScroll={measure}
         onKeyDown={onKeyDown}
@@ -120,13 +122,13 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
             key={index}
             className='flex shrink-0 snap-start basis-full md:basis-[calc((100%-2rem)/2)]'
           >
-            <div className='group relative w-full p-6 rounded-2xl bg-surface border border-border transition-all duration-300 hover:-translate-y-1 hover:bg-primary/40 hover:shadow-lg'>
+            <div className='group relative flex w-full flex-col p-6 rounded-2xl bg-surface border border-border transition-all duration-300 hover:-translate-y-1 hover:bg-primary/40 hover:shadow-lg'>
               <LuQuote className='absolute top-5 right-5 text-primary/10 w-10 h-10' />
 
               <p className='text-text-soft leading-relaxed mb-6 pr-12'>
                 &ldquo;{item.feedback}&rdquo;
               </p>
-              <div className='flex items-center gap-4'>
+              <div className='mt-auto flex items-center gap-4'>
                 <Image
                   width={50}
                   height={50}
@@ -151,7 +153,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
         <div className='flex items-center justify-center gap-4'>
           <button
             type='button'
-            aria-label='Previous testimonial'
+            aria-label={t.testimonials.previous}
             disabled={activeIndex === 0}
             onClick={() => scrollToIndex(activeIndex - 1)}
             className={navBtn}
@@ -164,7 +166,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
               <button
                 key={i}
                 type='button'
-                aria-label={`Go to testimonial ${i + 1}`}
+                aria-label={t.testimonials.goTo(i + 1)}
                 aria-current={i === activeIndex ? 'true' : undefined}
                 onClick={() => scrollToIndex(i)}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
@@ -176,7 +178,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
 
           <button
             type='button'
-            aria-label='Next testimonial'
+            aria-label={t.testimonials.next}
             disabled={activeIndex === maxIndex}
             onClick={() => scrollToIndex(activeIndex + 1)}
             className={navBtn}

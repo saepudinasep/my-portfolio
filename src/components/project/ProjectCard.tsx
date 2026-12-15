@@ -1,6 +1,9 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { LuExternalLink, LuGithub } from 'react-icons/lu';
+import { useLanguage } from '../language/LanguageProvider';
 
 interface ProjectCardProps {
   title: string;
@@ -8,7 +11,7 @@ interface ProjectCardProps {
   liveURL: string;
   githubURL: string;
   image: string;
-  tags: string[];
+  tags: readonly string[];
 }
 
 export default function ProjectCard({
@@ -19,6 +22,8 @@ export default function ProjectCard({
   image,
   tags,
 }: ProjectCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className='group relative overflow-hidden rounded-2xl bg-surface border border-border transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg'>
       {/* image */}
@@ -27,6 +32,7 @@ export default function ProjectCard({
           src={image}
           alt={title}
           fill
+          sizes='(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 540px'
           className='w-full h-full object-cover transition duration-500 group-hover:scale-105'
         />
         <div className='absolute inset-0 bg-background/50 opacity-0 group-hover:opacity-100 transition' />
@@ -57,7 +63,7 @@ export default function ProjectCard({
               className='flex items-center gap-1 text-sm text-text-muted hover:text-primary transition'
             >
               <LuExternalLink className='w-4 h-4' />
-              Live
+              {t.projects.live}
             </Link>
           )}
           {githubURL && (
@@ -67,7 +73,7 @@ export default function ProjectCard({
               className='flex items-center gap-1 text-sm text-text-muted hover:text-primary transition'
             >
               <LuGithub className='w-4 h-4' />
-              Github
+              {t.projects.github}
             </Link>
           )}
         </div>

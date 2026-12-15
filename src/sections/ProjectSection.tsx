@@ -1,54 +1,24 @@
+'use client';
+
 import ProjectList from '@/components/project/ProjectList';
 import SectionHeader from '@/components/ui/SectionHeader';
-
-const projects = [
-  {
-    title: 'Snapkeun Photobooth',
-    description: 'A Modern analytics dashboard built with Next.js, Prisma, and PostgreSQL',
-    image: '/images/p1.png',
-    tags: ['Next.js', 'TypeScript', 'Prisma'],
-    liveURL: '#',
-    githubURL: '#',
-  },
-  {
-    title: 'Snapkeun Photobooth',
-    description: 'A Modern analytics dashboard built with Next.js, Prisma, and PostgreSQL',
-    image: '/images/p1.png',
-    tags: ['Next.js', 'TypeScript', 'Prisma'],
-    liveURL: '#',
-    githubURL: '#',
-  },
-  {
-    title: 'Snapkeun Photobooth',
-    description: 'A Modern analytics dashboard built with Next.js, Prisma, and PostgreSQL',
-    image: '/images/p1.png',
-    tags: ['Next.js', 'TypeScript', 'Prisma'],
-    liveURL: '#',
-    githubURL: '#',
-  },
-  {
-    title: 'Snapkeun Photobooth',
-    description: 'A Modern analytics dashboard built with Next.js, Prisma, and PostgreSQL',
-    image: '/images/p1.png',
-    tags: ['Next.js', 'TypeScript', 'Prisma'],
-    liveURL: '#',
-    githubURL: '#',
-  },
-];
+import { useLanguage } from '@/components/language/LanguageProvider';
 
 export default function ProjectSection() {
+  const { t } = useLanguage();
+
   return (
-    <section id='projects' className='py-24 relative'>
+    <section id='projects' className='pt-4 pb-24 relative'>
       {/* background glow */}
       <div className='absolute top-0 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-3xl bg-primary/10' />
       <div className='w-[90%] max-w-6xl mx-auto space-y-12'>
         <SectionHeader
-          title='Some of my recent'
-          highlight='work'
-          badge='Projects'
-          description='A selection of projects showcasing my ability to design, build, and scale, modern fullstack applications'
+          title={t.projects.title}
+          highlight={t.projects.highlight}
+          badge={t.projects.badge}
+          description={t.projects.description}
         />
-        <ProjectList projects={projects} />
+        <ProjectList projects={t.projects.items} />
       </div>
     </section>
   );

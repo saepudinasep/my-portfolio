@@ -9,7 +9,7 @@ if (typeof window !== 'undefined') {
 
 // Height of the fixed navbar (+ a little breathing room) so sections
 // don't end up hidden underneath it after scrolling.
-const NAVBAR_OFFSET = 90;
+const NAVBAR_OFFSET = 70;
 
 /**
  * Smoothly scrolls to a section given its href ("#" or "#about", etc.)
@@ -38,4 +38,36 @@ export function scrollToSection(href: string) {
     scrollTo: { y: target, offsetY: NAVBAR_OFFSET, autoKill: true },
     overwrite: 'auto',
   });
+}
+
+/**
+ * Menangani hash yang sudah ada saat halaman dibuka serta perubahan hash
+ * dari browser agar selalu berpindah dengan animasi yang sama seperti klik navbar.
+ */
+export function initHashNavigation() {
+  if (typeof window === 'undefined') return () => {};
+
+  const navigateToHash = () => {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    // Browser dapat langsung melompat ke hash sebelum React selesai mount.
+    // Kembalikan ke atas terlebih dahulu agar GSAP dapat membuat perpindahan halus.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    requestAnimationFrame(() => scrollToSection(hash));
+  };
+
+  const initialHash = window.location.hash;
+  if (initialHash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => scrollToSection(initialHash));
+    });
+  }
+
+  window.addEventListener('hashchange', navigateToHash);
+
+  return () => {
+    window.removeEventListener('hashchange', navigateToHash);
+  };
 }
