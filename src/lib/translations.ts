@@ -83,6 +83,15 @@ export const translations = {
           liveURL: '#',
           githubURL: 'https://github.com/saepudinasep/tiket_bus',
         },
+        {
+          title: 'Simulasi Pembiayaan Warung Coding',
+          description:
+            'Aplikasi PWA untuk mensimulasikan angsuran bulanan lima produk pembiayaan: Mobil, Motor, Motor Baru, Emas, dan Haji. Pengguna dapat membandingkan pilihan tenor dan menyimpan hasilnya sebagai PDF. Seluruh data yang digunakan adalah data dummy, hanya untuk demonstrasi dan bukan patokan pembiayaan.',
+          image: '/images/simulasi-pembiayaan.jpeg',
+          tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+          liveURL: 'https://simulasi-pembiayaan.vercel.app/',
+          githubURL: 'https://github.com/saepudinasep/simulasi-pembiayaan',
+        },
       ],
     },
     experience: {
@@ -264,6 +273,15 @@ export const translations = {
           tags: ['Next.js', 'TypeScript', 'MySQL'],
           liveURL: '#',
           githubURL: 'https://github.com/saepudinasep/tiket_bus',
+        },
+        {
+          title: 'Warung Coding Financing Simulator',
+          description:
+            'A PWA that simulates monthly installments for five financing products: Car, Motorcycle, New Motorcycle, Gold, and Hajj. Users can compare tenor options and save the results as a PDF. All data is dummy data for demonstration purposes only and should not be used as a reference for actual financing.',
+          image: '/images/simulasi-pembiayaan.jpeg',
+          tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+          liveURL: 'https://simulasi-pembiayaan.vercel.app/',
+          githubURL: 'https://github.com/saepudinasep/simulasi-pembiayaan',
         },
       ],
     },
