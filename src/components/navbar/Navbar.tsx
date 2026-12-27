@@ -103,7 +103,7 @@ export default function Navbar() {
               icon={LuDownload}
               rounded
               text={t.nav.downloadCV}
-              href='/documents/cv.pdf'
+              href='/documents/CV_Terbaru_2026.pdf'
               download
             />
           </div>
@@ -120,11 +120,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <MobileNav
-        navOpen={navOpen}
-        activeHref={activeHref}
-        onLinkClick={() => setNavOpen(false)}
-      />
+      <MobileNav navOpen={navOpen} activeHref={activeHref} onLinkClick={() => setNavOpen(false)} />
     </>
   );
 }
