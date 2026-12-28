@@ -37,7 +37,7 @@ export const translations = {
       paragraph1:
         'Lulusan S1 Teknik Informatika dengan pengalaman dalam koordinasi proyek teknologi informasi, analisis kebutuhan bisnis, pengembangan sistem, dan User Acceptance Testing (UAT). Memiliki kemampuan dalam mengelola Change Request (CR) dan Project Request Form (PRF), menjembatani komunikasi antara tim bisnis dan IT, serta memastikan implementasi sistem berjalan sesuai dengan kebutuhan pengguna dan tujuan bisnis.',
       paragraph2:
-        'Memiliki pengalaman dalam mengembangkan Web-Based Portal Marketing menggunakan ReactJS, Google Apps Script, dan Google Workspace (G Suite), serta menyelenggarakan pelatihan dan mendukung proses adopsi sistem oleh pengguna dan cabang. Memiliki ketertarikan pada bidang Full Stack Development dan Software Engineering, dengan fokus pada pengembangan solusi perangkat lunak yang efektif, efisien, dan mampu memberikan nilai tambah bagi bisnis.',
+        'Memiliki pengalaman dalam mengembangkan Web-Based Portal Marketing menggunakan React, Google Apps Script, dan Google Workspace (G Suite), serta menyelenggarakan pelatihan dan mendukung proses adopsi sistem oleh pengguna dan cabang. Memiliki ketertarikan pada bidang Full Stack Development dan Software Engineering, dengan fokus pada pengembangan solusi perangkat lunak yang efektif, efisien, dan mampu memberikan nilai tambah bagi bisnis.',
       imageAlt: 'Tentang Saya',
       cleanCode: 'Kode Bersih',
       fullstackApps: 'Aplikasi Full Stack',
@@ -101,6 +101,15 @@ export const translations = {
           liveURL: '',
           githubURL: 'https://github.com/saepudinasep/laravel13ecommerce',
         },
+        {
+          title: 'The Burjo Kang Alik',
+          description:
+            'The Burjo Kang Alik adalah landing page usaha bubur kacang ijo. Halaman ini menampilkan menu dan harga, keunggulan, testimoni, lokasi, serta kontak, dengan pemesanan langsung lewat WhatsApp.',
+          image: '/images/the-burjo.jpeg',
+          tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+          liveURL: 'https://theburjo.amplify.app',
+          githubURL: '',
+        },
       ],
     },
     experience: {
@@ -121,11 +130,11 @@ export const translations = {
         'Mengelola proses pengajuan, evaluasi, dan koordinasi Change Request (CR) serta Project Request Form (PRF) guna mendukung pengembangan dan penyempurnaan sistem berdasarkan kebutuhan bisnis.',
         'Berkolaborasi dengan berbagai fungsi bisnis untuk mengidentifikasi kebutuhan, menyusun kebutuhan sistem, serta memastikan kesesuaian antara tujuan bisnis dan solusi teknologi yang dikembangkan.',
         'Mendukung pengelolaan proyek teknologi informasi melalui koordinasi aktivitas proyek, pemantauan progres, identifikasi dan mitigasi risiko, serta penyusunan laporan perkembangan proyek kepada pemangku kepentingan terkait.',
-        'Mengembangkan portal marketing berbasis web menggunakan ReactJS, Google Apps Script, dan Google Workspace (G Suite) untuk mendukung digitalisasi serta efisiensi proses operasional marketing.',
+        'Mengembangkan portal marketing berbasis web menggunakan React, Google Apps Script, dan Google Workspace (G Suite) untuk mendukung digitalisasi serta efisiensi proses operasional marketing.',
       ],
       technologies: [
         'Google Apps Script',
-        'ReactJS',
+        'React',
         'Python',
         'User Acceptance Testing',
         'Manajemen Change Request',
@@ -161,7 +170,7 @@ export const translations = {
           role: 'Marketing Project Manager',
           image: '/images/fajar.jpeg',
           feedback:
-            'Asep berperan penting dalam pengembangan Web-Based Portal Marketing. Ia tidak hanya membangun solusi dengan ReactJS dan Google Apps Script, tetapi juga memastikan proses pelatihan serta adopsi pengguna berjalan lancar.',
+            'Asep berperan penting dalam pengembangan Web-Based Portal Marketing. Ia tidak hanya membangun solusi dengan React dan Google Apps Script, tetapi juga memastikan proses pelatihan serta adopsi pengguna berjalan lancar.',
         },
         {
           name: 'Annisa Amalia',
@@ -237,7 +246,7 @@ export const translations = {
       paragraph1:
         'A Bachelor of Informatics Engineering graduate with experience in information technology project coordination, business requirements analysis, system development, and User Acceptance Testing (UAT). Skilled in managing Change Requests (CR) and Project Request Forms (PRF), bridging communication between business and IT teams, and ensuring system implementation aligns with user needs and business objectives.',
       paragraph2:
-        'Experienced in developing a Web-Based Marketing Portal using ReactJS, Google Apps Script, and Google Workspace (G Suite), as well as conducting training and supporting system adoption by users and branches. Interested in Full Stack Development and Software Engineering, with a focus on developing effective and efficient software solutions that add value to the business.',
+        'Experienced in developing a Web-Based Marketing Portal using React, Google Apps Script, and Google Workspace (G Suite), as well as conducting training and supporting system adoption by users and branches. Interested in Full Stack Development and Software Engineering, with a focus on developing effective and efficient software solutions that add value to the business.',
       imageAlt: 'About Me',
       cleanCode: 'Clean Code',
       fullstackApps: 'Full Stack Apps',
@@ -301,6 +310,15 @@ export const translations = {
           liveURL: '',
           githubURL: 'https://github.com/saepudinasep/laravel13ecommerce',
         },
+        {
+          title: 'The Burjo Kang Alik',
+          description:
+            'The Burjo Kang Alik is a landing page for a mung bean porridge business. The page features a menu with prices, key advantages, customer testimonials, location details, and contact information, with the option to place orders directly via WhatsApp.',
+          image: '/images/the-burjo.jpeg',
+          tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+          liveURL: 'https://theburjo.amplify.app',
+          githubURL: '',
+        },
       ],
     },
     experience: {
@@ -321,11 +339,11 @@ export const translations = {
         'Managed the submission, evaluation, and coordination of Change Requests (CR) and Project Request Forms (PRF) to support system development and enhancement based on business needs.',
         'Collaborated with various business functions to identify requirements, define system requirements, and align business objectives with developed technology solutions.',
         'Supported information technology project management through activity coordination, progress monitoring, risk identification and mitigation, and project status reporting to relevant stakeholders.',
-        'Developed a web-based marketing portal using ReactJS, Google Apps Script, and Google Workspace (G Suite) to support digitalization and operational efficiency.',
+        'Developed a web-based marketing portal using React, Google Apps Script, and Google Workspace (G Suite) to support digitalization and operational efficiency.',
       ],
       technologies: [
         'Google Apps Script',
-        'ReactJS',
+        'React',
         'Python',
         'User Acceptance Testing',
         'Change Request Management',
@@ -361,7 +379,7 @@ export const translations = {
           role: 'Marketing Project Manager',
           image: '/images/fajar.jpeg',
           feedback:
-            'Asep played an important role in developing the Web-Based Marketing Portal. He not only built the solution with ReactJS and Google Apps Script, but also ensured training and user adoption ran smoothly.',
+            'Asep played an important role in developing the Web-Based Marketing Portal. He not only built the solution with React and Google Apps Script, but also ensured training and user adoption ran smoothly.',
         },
         {
           name: 'Annisa Amalia',
