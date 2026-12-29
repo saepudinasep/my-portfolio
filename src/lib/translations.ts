@@ -110,6 +110,15 @@ export const translations = {
           liveURL: 'https://theburjo.amplify.app',
           githubURL: '',
         },
+        {
+          title: 'Loka Rasa Coffe Shop & Cafe',
+          description:
+            'Loka Rasa adalah landing page coffee shop & cafe di Cirebon. Halaman ini memuat cerita kafe, daftar menu, keunggulan, galeri foto, testimoni, lokasi, dan kontak. Pemesanan serta reservasi diarahkan ke WhatsApp.',
+          image: '/images/loka-rasa.jpeg',
+          tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+          liveURL: 'http://loka-rasa.amplify.app',
+          githubURL: '',
+        },
       ],
     },
     experience: {
@@ -317,6 +326,15 @@ export const translations = {
           image: '/images/the-burjo.jpeg',
           tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
           liveURL: 'https://theburjo.amplify.app',
+          githubURL: '',
+        },
+        {
+          title: 'Loka Rasa Coffe Shop & Cafe',
+          description:
+            'Loka Rasa is a landing page for a coffee shop and café in Cirebon. The page features the café’s story, a menu, key highlights, a photo gallery, testimonials, location details, and contact information. Orders and reservations are handled via WhatsApp.',
+          image: '/images/loka-rasa.jpeg',
+          tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+          liveURL: 'http://loka-rasa.amplify.app',
           githubURL: '',
         },
       ],
