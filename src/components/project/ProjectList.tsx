@@ -1,13 +1,11 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { LuSearch, LuX } from 'react-icons/lu';
 import ProjectCard from './ProjectCard';
-import Pagination from './Pagination';
+import ProjectSlider from './ProjectSlider';
 import { useLanguage } from '../language/LanguageProvider';
 
-// Jumlah project per halaman — ubah sesuai kebutuhan
-const PROJECTS_PER_PAGE = 6;
 interface Project {
   title: string;
   description: string;
@@ -18,10 +16,8 @@ interface Project {
 }
 
 export default function ProjectList({ projects }: { projects: readonly Project[] }) {
-  const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
   const allCategory = t.projects.all;
 
@@ -42,35 +38,23 @@ export default function ProjectList({ projects }: { projects: readonly Project[]
       );
   }, [projects, query, category]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PROJECTS_PER_PAGE));
-  const currentPage = Math.min(page, totalPages);
-  const start = (currentPage - 1) * PROJECTS_PER_PAGE;
-  const visible = filtered.slice(start, start + PROJECTS_PER_PAGE);
   const isFiltering = query.trim() !== '' || category !== null;
 
   const handleQuery = (value: string) => {
     setQuery(value);
-    setPage(1);
   };
 
   const handleCategory = (value: string) => {
     setCategory(value === allCategory ? null : value);
-    setPage(1);
   };
 
   const resetFilters = () => {
     setQuery('');
     setCategory(null);
-    setPage(1);
-  };
-
-  const handlePageChange = (next: number) => {
-    setPage(next);
-    rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div ref={rootRef} data-aos='fade-up' className='scroll-mt-28 space-y-10'>
+    <div data-aos='fade-up' className='space-y-10'>
       {/* filters */}
       <div className='space-y-5'>
         {/* search */}
@@ -127,18 +111,13 @@ export default function ProjectList({ projects }: { projects: readonly Project[]
       </div>
 
       {/* list */}
-      {visible.length > 0 ? (
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10'>
-          {visible.map(({ project, id }, index) => (
-            <div
-              key={id}
-              className='animate-fade-in-up'
-              style={{ animationDelay: `${(index % 2) * 80}ms` }}
-            >
-              <ProjectCard {...project} />
-            </div>
+      {filtered.length > 0 ? (
+        // key: slider kembali ke awal setiap kali filter berubah
+        <ProjectSlider key={`${category}-${query}`}>
+          {filtered.map(({ project, id }) => (
+            <ProjectCard key={id} {...project} />
           ))}
-        </div>
+        </ProjectSlider>
       ) : (
         <div className='py-16 text-center space-y-4 rounded-2xl border border-dashed border-border bg-surface/50'>
           <p className='text-text font-medium'>{t.projects.noProjects}</p>
@@ -152,8 +131,6 @@ export default function ProjectList({ projects }: { projects: readonly Project[]
           </button>
         </div>
       )}
-
-      <Pagination page={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
     </div>
   );
 }
